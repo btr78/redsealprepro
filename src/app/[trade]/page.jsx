@@ -1,5 +1,6 @@
 // One dynamic route → 9 statically-generated, keyword-targeted Red Seal landing pages.
 import { TRADES_SEO, findTrade } from "../trades-seo";
+import { topicsForTrade } from "../topic-seo";
 
 export const dynamicParams = false; // only the 9 trade slugs are valid routes; anything else 404s
 
@@ -30,6 +31,7 @@ export default async function TradeLanding({ params }) {
   const t = findTrade(trade);
   if (!t) return null;
   const others = TRADES_SEO.filter((x) => x.slug !== t.slug);
+  const topics = topicsForTrade(t.slug);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,6 +98,25 @@ export default async function TradeLanding({ params }) {
             <li key={topic} style={{ background: C.bg2, border: `1px solid ${C.border}`, borderRadius: 10, padding: "14px 16px", fontSize: 15 }}>✓ {topic}</li>
           ))}
         </ul>
+
+        {topics.length > 0 && (
+          <>
+            <h2 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "40px 0 12px" }}>Practice by {t.code} exam block</h2>
+            <p style={{ color: C.text2, lineHeight: 1.7, maxWidth: 640, margin: "0 0 16px" }}>
+              Free practice questions and explanations for each block of the {t.short} Red Seal exam.
+            </p>
+            <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10, listStyle: "none", padding: 0, margin: 0 }}>
+              {topics.map((x) => (
+                <li key={x.slug}>
+                  <a href={`/${x.trade}/${x.slug}`} style={{ display: "block", background: C.bg2, border: `1px solid ${C.border}`, borderRadius: 10, padding: "14px 16px", fontSize: 15, textDecoration: "none", color: C.text }}>
+                    {x.catName}
+                    <span style={{ display: "block", fontSize: 12.5, color: C.text2, marginTop: 3 }}>~{x.target}% of the exam →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h2 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "40px 0 12px" }}>Why study with RedSeal Prep Pro</h2>
         <p style={{ color: C.text2, lineHeight: 1.7, maxWidth: 640 }}>
