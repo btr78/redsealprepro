@@ -34,30 +34,39 @@ export async function GET(req: NextRequest) {
   }
 
   const started = Date.now();
-  try {
-    const res = await fetch(`${url}/auth/v1/settings`, {
-      headers: { apikey: anon },
-      cache: "no-store",
-    });
 
-    if (!res.ok) {
-      // Non-200 so a paused or unreachable project shows as FAILED in the
-      // Vercel cron log instead of quietly "succeeding".
-      return NextResponse.json({
-        ok: false, status: res.status, ms: Date.now() - started,
-      }, { status: 500 });
+  // Retry before reporting failure. A cold start can time out the first
+  // connection, and a once-a-day cron shouldn't cry wolf over that — two
+  // quick retries separate "slow to wake" from "actually down".
+  const attempts: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    if (i > 0) await new Promise(r => setTimeout(r, 1500));
+    try {
+      const res = await fetch(`${url}/auth/v1/settings`, {
+        headers: { apikey: anon },
+        cache: "no-store",
+      });
+
+      if (res.ok) {
+        return NextResponse.json({
+          ok: true,
+          attempts: i + 1,
+          ms: Date.now() - started,
+          at: new Date().toISOString(),
+        });
+      }
+      attempts.push(`HTTP ${res.status}`);
+    } catch (err) {
+      attempts.push(err instanceof Error ? (err.message || err.name) : String(err));
     }
-
-    return NextResponse.json({
-      ok: true,
-      ms: Date.now() - started,
-      at: new Date().toISOString(),
-    });
-  } catch (err) {
-    return NextResponse.json({
-      ok: false,
-      error: err instanceof Error ? err.message : "Keepalive failed",
-      ms: Date.now() - started,
-    }, { status: 500 });
   }
+
+  // Non-200 so a paused or unreachable project shows as FAILED in the
+  // Vercel cron log instead of quietly "succeeding".
+  return NextResponse.json({
+    ok: false,
+    error: attempts[attempts.length - 1] || "Unknown failure",
+    attempts,
+    ms: Date.now() - started,
+  }, { status: 500 });
 }
