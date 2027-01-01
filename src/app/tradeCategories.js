@@ -32,10 +32,10 @@ const CATEGORIES_309A = [
 const CATEGORIES_310S = [
   { id: "A", name: "Occupational Skills & Safety", target: 15, color: "#e74c3c" },
   { id: "B", name: "Engine Systems", target: 25, color: "#e67e22" },
-  { id: "C", name: "Electrical & Electronics", target: 22, color: "#2ecc71" },
-  { id: "D", name: "Drivetrain & Suspension", target: 22, color: "#3498db" },
-  { id: "E", name: "Brakes & Steering", target: 20, color: "#9b59b6" },
-  { id: "F", name: "HVAC & Emissions", target: 16, color: "#1abc9c" },
+  { id: "C", name: "Electrical & Electronics", target: 20, color: "#2ecc71" },
+  { id: "D", name: "Drivetrain & Suspension", target: 18, color: "#3498db" },
+  { id: "E", name: "Brakes & Steering", target: 22, color: "#9b59b6" },
+  { id: "F", name: "HVAC & Emissions", target: 20, color: "#1abc9c" },
 ];
 
 const CATEGORIES_403A = [
@@ -73,12 +73,12 @@ const CATEGORIES_442A = [
 ];
 
 const CATEGORIES_456A = [
-  { id: "A", name: "Occupational Skills & Safety", target: 18, color: "#e74c3c" },
-  { id: "B", name: "SMAW (Stick Welding)", target: 25, color: "#e67e22" },
-  { id: "C", name: "GMAW/FCAW (MIG/Flux Core)", target: 22, color: "#2ecc71" },
-  { id: "D", name: "GTAW (TIG Welding)", target: 20, color: "#3498db" },
-  { id: "E", name: "Oxy-Fuel & Cutting Processes", target: 16, color: "#9b59b6" },
-  { id: "F", name: "Metallurgy & Quality Control", target: 19, color: "#1abc9c" },
+  { id: "A", name: "Occupational Skills & Safety", target: 20, color: "#e74c3c" },
+  { id: "B", name: "SMAW (Stick Welding)", target: 21, color: "#e67e22" },
+  { id: "C", name: "GMAW/FCAW (MIG/Flux Core)", target: 19, color: "#2ecc71" },
+  { id: "D", name: "GTAW (TIG Welding)", target: 15, color: "#3498db" },
+  { id: "E", name: "Oxy-Fuel & Cutting Processes", target: 14, color: "#9b59b6" },
+  { id: "F", name: "Metallurgy & Quality Control", target: 31, color: "#1abc9c" },
 ];
 
 export const CATEGORIES_BY_TRADE = {
