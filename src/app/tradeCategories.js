@@ -58,9 +58,9 @@ const CATEGORIES_433A = [
   { id: "A", name: "Common Occupational Skills", target: 60, color: "#e74c3c" },
   { id: "B", name: "Rigging, Hoisting & Moving", target: 35, color: "#e67e22" },
   { id: "C", name: "Mechanical Power Transmission", target: 78, color: "#2ecc71" },
-  { id: "D", name: "Material Handling / Process Systems", target: 40, color: "#3498db" },
+  { id: "D", name: "Material Handling / Process Systems", target: 75, color: "#3498db" },
   { id: "E", name: "Fluid Power Systems", target: 51, color: "#9b59b6" },
-  { id: "F", name: "Preventive & Predictive Maintenance", target: 47, color: "#1abc9c" },
+  { id: "F", name: "Preventive & Predictive Maintenance", target: 74, color: "#1abc9c" },
 ];
 
 const CATEGORIES_442A = [
