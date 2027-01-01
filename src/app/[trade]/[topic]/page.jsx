@@ -82,7 +82,7 @@ export default async function TopicPage({ params }) {
           {
             "@type": "Question",
             name: `How many ${x.catName} questions are on the ${x.code} exam?`,
-            acceptedAnswer: { "@type": "Answer", text: `The Red Seal NOA weights ${x.catName} at roughly ${x.target}% of the ${x.tradeName} exam. RedSeal Prep Pro has ${total} practice questions in this block.` },
+            acceptedAnswer: { "@type": "Answer", text: `RedSeal Prep Pro has ${total} practice questions in the ${x.catName} block. Check the Red Seal NOA for ${x.tradeName} for how the real exam weights each block.` },
           },
           {
             "@type": "Question",
@@ -116,7 +116,7 @@ export default async function TopicPage({ params }) {
         </p>
 
         <div style={{ display: "inline-block", background: "rgba(255,107,53,0.1)", border: "1px solid rgba(255,107,53,0.25)", borderRadius: 20, padding: "5px 14px", fontSize: 12, color: C.accent, fontWeight: 600, marginBottom: 18 }}>
-          🇨🇦 {x.code} · BLOCK {x.catId} · ~{x.target}% OF THE EXAM
+          🇨🇦 {x.code} · BLOCK {x.catId} · {total} QUESTIONS
         </div>
 
         <h1 style={{ fontSize: "clamp(1.6rem, 4.6vw, 2.5rem)", fontWeight: 900, lineHeight: 1.15, letterSpacing: "-1px", margin: "0 0 16px" }}>
@@ -124,7 +124,7 @@ export default async function TopicPage({ params }) {
         </h1>
 
         <p style={{ fontSize: "1.05rem", color: C.text2, lineHeight: 1.7, maxWidth: 660, margin: "0 0 22px" }}>
-          {x.catName} makes up about {x.target}% of the {x.code} {x.tradeName} Red Seal exam.
+          {x.catName} is one of the blocks on the {x.code} {x.tradeName} Red Seal exam.
           Below are {sample.length} free practice questions from this block, each with the
           answer and a plain-English explanation of why it is right.
         </p>

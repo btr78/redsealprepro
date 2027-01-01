@@ -110,7 +110,7 @@ export default async function TradeLanding({ params }) {
                 <li key={x.slug}>
                   <a href={`/${x.trade}/${x.slug}`} style={{ display: "block", background: C.bg2, border: `1px solid ${C.border}`, borderRadius: 10, padding: "14px 16px", fontSize: 15, textDecoration: "none", color: C.text }}>
                     {x.catName}
-                    <span style={{ display: "block", fontSize: 12.5, color: C.text2, marginTop: 3 }}>~{x.target}% of the exam →</span>
+                    <span style={{ display: "block", fontSize: 12.5, color: C.text2, marginTop: 3 }}>Practice questions →</span>
                   </a>
                 </li>
               ))}
